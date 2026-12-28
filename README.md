@@ -1,17 +1,22 @@
-﻿# Gmail Cleaner
+﻿@'
+# Gmail Cleaner
 
-Local browser-based dashboard for scanning and bulk-trashing Gmail messages using the Gmail API (batchModify). Moved emails go to Trash and remain recoverable for 30 days.
+A fast, private, localhost-only web app for cleaning up your Gmail inbox. Nothing is permanently deleted—everything goes to **Trash** (recoverable for 30 days).
 
-## Setup
-1. Place your Google Cloud OAuth Desktop credentials.json in this folder.
-2. Install dependencies:
-       npm install
-3. Authenticate your Gmail account (generates token.json):
-       node auth.js
-4. Start the local dashboard:
-       node server.js
-5. Open http://localhost:3000 in your browser.
+## Features
+- **One-Click Presets:** Spam + Old Promos, All Promotions, Old Social & Updates, Unread Promotions, and Phishing / Storage Scams (`.my.id` & fake storage alerts).
+- **Auto-Protection (On by Default):** Excludes Starred, Important, Legal/Settlement, Bank, Statement, Invoice, Receipt, and Tax emails from bulk sweeps.
+- **Left-Behind Review Panel:** Auto-loads protected emails after every scan so you can preview snippets, open threads in Gmail, page through more with **Load More**, or selectively check and trash individual items.
+- **100% Local & Private:** Runs on `http://localhost:3000`. Your Gmail credentials and tokens never leave your machine.
 
-## Notes
-- Never share token.json — it grants access to your personal inbox.
-- If your Google Cloud OAuth app is in Testing mode, token.json expires every 7 days. Re-run node auth.js to refresh it.
+---
+
+## Super Easy Setup (Windows)
+
+1. **Install Node.js (LTS)** from [nodejs.org](https://nodejs.org/) (if you don't already have it).
+2. **Download this folder:** Click the green **Code** button on GitHub -> **Download ZIP**, then extract it (or run `git clone https://github.com/Flakko59/Gmail-Cleaner.git`).
+3. **Add `credentials.json`:** Drop the `credentials.json` file into the extracted folder.
+4. **Double-click `Start-Gmail-Cleaner.bat`** — it automatically installs dependencies, walks you through signing into Gmail the first time, and opens **Gmail Cleaner** in your browser.
+
+When you're done, click **Shut Down** in the top-right corner of the page.
+'@ | Set-Content -Path .\README.md -Encoding UTF8
